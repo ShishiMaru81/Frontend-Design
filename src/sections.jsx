@@ -1,10 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, motion, useInView } from 'motion/react'
 import { Action, Art, Carousel, Disclosures, Heading, Icon, easeOut } from './components'
 import { copy, paymentRows, platforms } from './design'
 import { HeroNetwork } from './hero-network'
 import { OrderPreview } from './order-preview'
 import { PaymentOrbit } from './payment-orbit'
+import bitcoinArt from './bitcoin.svg?raw'
 
 function Backdrop({ name, className = '', eager = false }) {
   return <Art name={name} className={`backdrop ${className}`} eager={eager} />
@@ -227,6 +228,9 @@ export function Features({ repeat = false }) {
 }
 
 export function Story() {
+  const illustration = useRef(null)
+  const arrowsVisible = useInView(illustration, { amount: 0.35, once: true })
+
   return <section className="story split-section" id="about" aria-label="The story behind Inforisen">
     <Backdrop name="story-backdrop" />
     <div className="lane split">
@@ -235,7 +239,9 @@ export function Story() {
         {[10850, 10851, 10852].map((id) => <p key={id}>{copy(id)}</p>)}
         <Action icon="lock">{copy(10856)}</Action>
       </div>
-      <Art name="bitcoin" className="split-art" />
+      {/* Bundled Figma artwork lets CSS animate each arrow without moving the rings. */}
+      <div className="split-art story-art" ref={illustration} aria-hidden="true"
+        data-in-view={arrowsVisible} dangerouslySetInnerHTML={{ __html: bitcoinArt }} />
     </div>
   </section>
 }

@@ -265,11 +265,34 @@
 .story, .affiliate { display: grid; align-items: center; padding-block: 44px; }
 .story { min-height: 705px; }
 .story .backdrop, .affiliate .backdrop { object-fit: cover; }
+.story-art svg { display: block; max-width: 100%; height: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .story-art[data-in-view='true'] .story-arrow {
+    animation: story-arrow-nudge 600ms var(--ease-out) both;
+  }
+  .story-art[data-in-view='true'] .story-arrow--lower { animation-delay: 160ms; }
+  @keyframes story-arrow-nudge {
+    42% { transform: translateX(7px); opacity: .62; }
+  }
+}
 .advantages { min-height: 1607px; padding: 34px 0; }
 .advantage-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 28px 32px; margin-top: 60px; }
 .advantage-grid .feature-card { min-height: 370px; border-width: 1px; background: linear-gradient(180deg,var(--page),color-mix(in srgb,var(--surface) 42%,#532813)); }
 .advantage-grid .feature-card:nth-child(2n) { background: linear-gradient(180deg,color-mix(in srgb,var(--surface) 38%,#663414),var(--page)); }
 .advantage-grid .feature-icon { border-radius: 12px; backdrop-filter: blur(4px); }
+@media (hover: hover) and (pointer: fine) {
+  .advantages .advantage-grid .feature-card:hover {
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 1px #ff8a3d36, 0 10px 30px #b35a302c;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .advantage-grid .feature-card {
+    transition: border-color var(--button-duration) ease, box-shadow var(--button-duration) ease;
+  }
+  .advantage-grid .feature-icon { transition: transform var(--button-duration) var(--ease-out); }
+  .advantage-grid .feature-card:hover .feature-icon { transform: translateY(-4px); }
+}
 .advantages .action { margin-top: 60px; }
 .audiences { min-height: 932px; align-content: center; padding: 84px 0; }
 .audiences .backdrop { object-fit: fill; }
