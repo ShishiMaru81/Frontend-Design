@@ -2,6 +2,8 @@
 
 A React and Vite implementation of the supplied Inforisen Home frame. The page follows its desktop section order, original artwork, copy, and font families. Tablet and mobile layouts reflow the desktop composition.
 
+![Inforisen homepage hero with the orange globe, growth chart, and sign-in controls](docs/images/inforisen-hero.png)
+
 ## Run locally
 
 ```sh
